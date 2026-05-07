@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Monesha Suresh | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #090c10;
+    --surface: #0e1318;
+    --card: #121920;
+    --border: #1e2d3d;
+    --electric: #00d4ff;
+    --orange: #ff6b1a;
+    --green: #00ff88;
+    --gold: #ffc233;
+    --text: #d4e8f0;
+    --muted: #5a7a8a;
+    --white: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Rajdhani', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ─── GRID NOISE TEXTURE ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── AMBIENT GLOWS ─── */
+  .glow-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.18;
+  }
+  .glow-orb.blue  { width: 600px; height: 600px; background: var(--electric); top: -100px; left: -150px; animation: drift 12s ease-in-out infinite alternate; }
+  .glow-orb.orange { width: 400px; height: 400px; background: var(--orange); bottom: 10%; right: -100px; animation: drift 14s ease-in-out infinite alternate-reverse; }
+  .glow-orb.green { width: 300px; height: 300px; background: var(--green); top: 40%; left: 60%; animation: drift 10s ease-in-out infinite alternate; }
+
+  @keyframes drift { from { transform: translate(0,0); } to { transform: translate(40px, 30px); } }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 48px;
+    background: rgba(9,12,16,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: var(--electric);
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--electric); }
+
+  /* ─── HERO ─── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 48px 80px;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .hero-content { max-width: 780px; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.3);
+    border-radius: 2px;
+    padding: 6px 16px;
+    margin-bottom: 32px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--electric);
+    letter-spacing: 2px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .badge-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+  h1.hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 10vw, 120px);
+    line-height: 0.9;
+    letter-spacing: 4px;
+    color: var(--white);
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  h1.hero-name span { color: var(--electric); }
+
+  .hero-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--orange);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin: 20px 0 24px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-summary {
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.75;
+    max-width: 620px;
+    margin-bottom: 40px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-stats {
+    display: flex; gap: 40px; flex-wrap: wrap;
+    margin-bottom: 44px;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--electric);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .hero-ctas {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 14px 32px;
+    background: var(--electric);
+    color: var(--bg);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--white); transform: translateY(-2px); }
+
+  .btn-secondary {
+    display: inline-block;
+    padding: 14px 32px;
+    background: transparent;
+    color: var(--electric);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(0,212,255,0.4);
+    cursor: pointer;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: rgba(0,212,255,0.1); transform: translateY(-2px); }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    position: absolute;
+    right: 48px; top: 50%;
+    transform: translateY(-50%);
+    width: 340px;
+    animation: fadeUp 0.8s 0.6s ease both;
+  }
+  .id-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--electric);
+    padding: 28px;
+    position: relative;
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+  }
+  .id-card::before {
+    content: '';
+    position: absolute;
+    top: 12px; right: -4px; bottom: -4px; left: 12px;
+    background: rgba(0,212,255,0.05);
+    z-index: -1;
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+  }
+  .id-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    color: var(--electric);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+  }
+  .id-avatar {
+    width: 72px; height: 72px;
+    border-radius: 2px;
+    background: linear-gradient(135deg, var(--electric) 0%, var(--green) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--bg);
+    margin-bottom: 16px;
+  }
+  .id-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--white);
+  }
+  .id-role {
+    font-size: 11px;
+    color: var(--orange);
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin: 4px 0 16px;
+  }
+  .id-info { display: flex; flex-direction: column; gap: 6px; }
+  .id-row {
+    display: flex; align-items: center; gap: 8px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+  }
+  .id-row-icon { color: var(--electric); font-size: 12px; min-width: 14px; }
+
+  .cert-badges {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-top: 16px; padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .cert-badge {
+    background: rgba(255,107,26,0.12);
+    border: 1px solid rgba(255,107,26,0.3);
+    color: var(--orange);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    text-transform: uppercase;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SECTION LAYOUT ─── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 100px 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--electric);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-tag::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--electric);
+    opacity: 0.4;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 5vw, 64px);
+    letter-spacing: 3px;
+    color: var(--white);
+    margin-bottom: 48px;
+    line-height: 1;
+  }
+  .section-title em {
+    font-style: normal;
+    color: var(--electric);
+  }
+
+  /* ─── TARGETING SECTION ─── */
+  #targeting { padding-top: 0; }
+
+  .target-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2px;
+  }
+  .target-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s, border-color 0.25s;
+    cursor: default;
+  }
+  .target-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .target-card.dc::before  { background: var(--electric); }
+  .target-card.it::before  { background: var(--green); }
+  .target-card.ba::before  { background: var(--gold); }
+  .target-card.dm::before  { background: var(--orange); }
+
+  .target-card:hover { transform: translateY(-4px); border-color: rgba(0,212,255,0.3); }
+
+  .target-icon {
+    font-size: 36px;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .target-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .target-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  /* ─── EXPERIENCE ─── */
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 200px 1px 1fr;
+    gap: 0 24px;
+    padding-bottom: 40px;
+  }
+
+  .tl-meta { text-align: right; padding-top: 4px; }
+  .tl-date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--electric);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+  .tl-company {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .tl-line {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .tl-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--electric);
+    background: var(--bg);
+    flex-shrink: 0;
+    margin-top: 4px;
+    position: relative;
+    z-index: 2;
+  }
+  .tl-stem {
+    flex: 1;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--electric) 0%, transparent 100%);
+    opacity: 0.3;
+    margin-top: 4px;
+  }
+  .timeline-item:last-child .tl-stem { display: none; }
+
+  .tl-content { padding-bottom: 8px; }
+  .tl-role {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1.5px;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .tl-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .tl-bullets li {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text);
+    display: flex;
+    gap: 10px;
+  }
+  .tl-bullets li::before {
+    content: '▸';
+    color: var(--electric);
+    flex-shrink: 0;
+    font-size: 11px;
+    margin-top: 3px;
+  }
+
+  /* ─── SKILLS ─── */
+  #skills { background: var(--surface); max-width: 100%; padding-left: 0; padding-right: 0; }
+  #skills .inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+  }
+  .skill-group {
+    background: var(--card);
+    padding: 28px;
+    border-left: 3px solid;
+    transition: transform 0.2s;
+  }
+  .skill-group:hover { transform: translateX(4px); }
+  .skill-group:nth-child(1) { border-color: var(--electric); }
+  .skill-group:nth-child(2) { border-color: var(--green); }
+  .skill-group:nth-child(3) { border-color: var(--orange); }
+  .skill-group:nth-child(4) { border-color: var(--gold); }
+  .skill-group:nth-child(5) { border-color: #c77dff; }
+  .skill-group:nth-child(6) { border-color: #ff4d6d; }
+  .skill-group:nth-child(7) { border-color: var(--electric); }
+
+  .skill-group-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-tag {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    letter-spacing: 0.3px;
+    transition: all 0.2s;
+  }
+  .skill-tag:hover {
+    background: rgba(0,212,255,0.1);
+    border-color: var(--electric);
+    color: var(--electric);
+  }
+
+  /* ─── CERTIFICATIONS ─── */
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .cert-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 20px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .cert-card:hover { border-color: rgba(0,212,255,0.3); transform: translateY(-2px); }
+  .cert-icon {
+    width: 40px; height: 40px;
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .cert-info h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.4;
+    margin-bottom: 4px;
+  }
+  .cert-issuer {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--electric);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ─── PROJECTS ─── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2px;
+  }
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .project-card:hover { border-color: rgba(0,212,255,0.35); transform: translateY(-4px); }
+  .project-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--electric), var(--green));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+  .project-card:hover::after { transform: scaleX(1); }
+  .project-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: rgba(0,212,255,0.08);
+    line-height: 1;
+    margin-bottom: 8px;
+    user-select: none;
+  }
+  .project-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 1.5px;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+  .project-card p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  .project-tag {
+    display: inline-block;
+    margin-top: 14px;
+    background: rgba(255,107,26,0.1);
+    border: 1px solid rgba(255,107,26,0.25);
+    color: var(--orange);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    padding: 3px 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ─── EDUCATION ─── */
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--electric);
+    padding: 32px 36px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: center;
+    max-width: 800px;
+  }
+  .edu-degree {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .edu-uni {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .edu-detail {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+  .edu-cgpa {
+    text-align: center;
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.25);
+    padding: 20px 28px;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .cgpa-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--electric);
+    line-height: 1;
+  }
+  .cgpa-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ─── CONTACT / FOOTER ─── */
+  #contact {
+    background: var(--surface);
+    max-width: 100%;
+    padding: 80px 48px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    position: relative;
+    z-index: 1;
+  }
+  #contact .section-tag { justify-content: center; }
+  #contact .section-tag::after { display: none; }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 40px;
+  }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 14px 24px;
+    text-decoration: none;
+    color: var(--text);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+  }
+  .contact-link:hover {
+    background: rgba(0,212,255,0.08);
+    border-color: var(--electric);
+    color: var(--electric);
+    transform: translateY(-2px);
+  }
+  .contact-link-icon { font-size: 16px; }
+
+  .footer-copy {
+    margin-top: 60px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ─── SCROLL FADE IN ─── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 14px 24px; }
+    .nav-links { gap: 16px; }
+    #hero { flex-direction: column; padding: 100px 24px 60px; }
+    .hero-visual { position: relative; right: auto; top: auto; transform: none; width: 100%; margin-top: 48px; }
+    section { padding: 60px 24px; }
+    .timeline-item { grid-template-columns: 130px 1px 1fr; gap: 0 16px; }
+    .tl-meta { font-size: 9px; }
+    #skills .inner { padding: 0 24px; }
+    #contact { padding: 60px 24px; }
+  }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    h1.hero-name { font-size: 56px; }
+    .hero-stats { gap: 24px; }
+    .timeline-item { grid-template-columns: 100px 1px 1fr; }
+    .edu-card { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- AMBIENT GLOWS -->
+<div class="glow-orb blue"></div>
+<div class="glow-orb orange"></div>
+<div class="glow-orb green"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">MS.</div>
+  <ul class="nav-links">
+    <li><a href="#targeting">Focus</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Available for Opportunities
+    </div>
+    <h1 class="hero-name">MONESHA<br/><span>SURESH</span></h1>
+    <p class="hero-title">IT Professional &amp; Digital Operations Specialist</p>
+    <p class="hero-summary">
+      IT Support &amp; Data Center Operations specialist with an EXIN EPI certification and a BSc in IT Security Technology from Multimedia University (CGPA 3.38). 2+ years of hands-on experience in enterprise IT, AI-driven workflow automation, digital systems management, and cross-functional technical coordination — ready to deliver impact on day one.
+    </p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">2+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">200+</div>
+        <div class="stat-label">Event Delegates Led</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Certifications</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3.38</div>
+        <div class="stat-label">CGPA / MMU</div>
+      </div>
+    </div>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">Hire Me</a>
+      <a href="#experience" class="btn-secondary">View My Work</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="id-card">
+      <div class="id-label">// PROFILE CARD</div>
+      <div class="id-avatar">MS</div>
+      <div class="id-name">MONESHA SURESH</div>
+      <div class="id-role">IT Support Specialist · Data Center Operations</div>
+      <div class="id-info">
+        <div class="id-row"><span class="id-row-icon">📍</span> Kluang, Johor, Malaysia</div>
+        <div class="id-row"><span class="id-row-icon">📧</span> neshanair09@gmail.com</div>
+        <div class="id-row"><span class="id-row-icon">📞</span> +6011-10092060</div>
+        <div class="id-row"><span class="id-row-icon">🎓</span> MMU · BSc IT Security · 2023</div>
+      </div>
+      <div class="cert-badges">
+        <span class="cert-badge">EXIN EPI</span>
+        <span class="cert-badge">NIOSH AESP</span>
+        <span class="cert-badge">Power BI</span>
+        <span class="cert-badge">Google AI</span>
+        <span class="cert-badge">CompTIA</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TARGETING -->
+<section id="targeting">
+  <div class="section-tag">// Career Focus</div>
+  <h2 class="section-title">READY TO<br/><em>DELIVER</em></h2>
+  <div class="target-grid fade-in">
+    <div class="target-card dc">
+      <span class="target-icon">🏢</span>
+      <h3>Data Center Operations</h3>
+      <p>EXIN EPI certified with foundational knowledge in data center infrastructure, power & cooling concepts, high availability principles, and operational SOPs — ready to support mission-critical environments.</p>
+    </div>
+    <div class="target-card it">
+      <span class="target-icon">🖥️</span>
+      <h3>Non-Technical IT Roles</h3>
+      <p>Proven Tier-1 help desk, LMS administration, technical documentation, AV systems management, and IT coordination experience across enterprise and academic environments.</p>
+    </div>
+    <div class="target-card ba">
+      <span class="target-icon">📊</span>
+      <h3>Business Analyst</h3>
+      <p>Skilled in SOP development, process optimization, AI-driven workflow automation, Power BI dashboards, data annotation QA, and structured reporting for informed decision-making.</p>
+    </div>
+    <div class="target-card dm">
+      <span class="target-icon">📣</span>
+      <h3>Digital Marketing</h3>
+      <p>Hands-on experience running a digital product storefront, designing automated pipelines, creating content with Canva & CapCut, and leveraging AI tools like ChatGPT and Gemini for campaign optimization.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-tag">// Work History</div>
+  <h2 class="section-title">MY<br/><em>EXPERIENCE</em></h2>
+  <div class="timeline fade-in">
+
+    <div class="timeline-item">
+      <div class="tl-meta">
+        <div class="tl-date">Jan 2026<br/>– Present</div>
+        <div class="tl-company">Esthetix Digital</div>
+      </div>
+      <div class="tl-line"><div class="tl-dot"></div><div class="tl-stem"></div></div>
+      <div class="tl-content">
+        <div class="tl-role">Founder &amp; Digital Operations Lead</div>
+        <ul class="tl-bullets">
+          <li>Built and deployed AI-powered automation workflows using ChatGPT, Gemini, and Notion AI — cutting repetitive processing tasks and boosting throughput.</li>
+          <li>Designed structured SOPs and digital product pipelines, managing end-to-end operations from development to distribution.</li>
+          <li>Managed cloud-based digital storefront infrastructure, tools integration, and platform uptime using IT operations best practices.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="tl-meta">
+        <div class="tl-date">Nov–Dec<br/>2025</div>
+        <div class="tl-company">YTL AI Labs</div>
+      </div>
+      <div class="tl-line"><div class="tl-dot"></div><div class="tl-stem"></div></div>
+      <div class="tl-content">
+        <div class="tl-role">Data Annotator (Part-Time)</div>
+        <ul class="tl-bullets">
+          <li>Annotated and classified large-scale textual datasets per AI training specifications, directly improving machine learning model accuracy.</li>
+          <li>Identified and resolved logical and structural inconsistencies in training data, upholding data integrity standards.</li>
+          <li>Contributed feedback on annotation guidelines to support continuous QA process refinement across the data team.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="tl-meta">
+        <div class="tl-date">Jul–Nov<br/>2024</div>
+        <div class="tl-company">Educity Int'l</div>
+      </div>
+      <div class="tl-line"><div class="tl-dot"></div><div class="tl-stem"></div></div>
+      <div class="tl-content">
+        <div class="tl-role">Junior Lecturer – Apprenticeship</div>
+        <ul class="tl-bullets">
+          <li>Managed and optimised institutional LMS for diploma-level programs, ensuring reliable platform uptime and smooth content delivery.</li>
+          <li>Authored structured SOPs and technical walkthroughs that reduced recurring support requests by an estimated 30%.</li>
+          <li>Led digital operations for the International Conference on Educational Technologies 2024 — supporting 200+ international delegates across AV, platforms, and multimedia systems.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="tl-meta">
+        <div class="tl-date">Dec 2023<br/>– Present</div>
+        <div class="tl-company">Freelance</div>
+      </div>
+      <div class="tl-line"><div class="tl-dot"></div><div class="tl-stem"></div></div>
+      <div class="tl-content">
+        <div class="tl-role">Freelance Technical Assistant &amp; Event Coordinator</div>
+        <ul class="tl-bullets">
+          <li>Delivered on-site and remote troubleshooting for hardware, software, and multimedia platforms under time-critical conditions.</li>
+          <li>Configured and managed AV equipment and digital assets for academic and private events — zero technical downtime record.</li>
+          <li>Assisted postgraduate researchers with data organisation and research tool setup, improving documentation quality and workflow efficiency.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="tl-meta">
+        <div class="tl-date">May–Jul<br/>2022</div>
+        <div class="tl-company">Telekom Malaysia</div>
+      </div>
+      <div class="tl-line"><div class="tl-dot"></div><div class="tl-stem"></div></div>
+      <div class="tl-content">
+        <div class="tl-role">IT Executive Intern</div>
+        <ul class="tl-bullets">
+          <li>Resolved hardware, software, and network access incidents as first-line support at one of Malaysia's largest telcos, maintaining SLA targets.</li>
+          <li>Diagnosed mobile application and basic network connectivity issues, restoring internal communications within defined SLA targets.</li>
+          <li>Developed digital training materials and IT documentation to improve new user onboarding efficiency.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="inner">
+    <div class="section-tag">// Technical Toolkit</div>
+    <h2 class="section-title">CORE<br/><em>SKILLS</em></h2>
+    <div class="skills-grid fade-in">
+      <div class="skill-group">
+        <div class="skill-group-title">// IT Support &amp; Infrastructure</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Tier-1 Help Desk</span>
+          <span class="skill-tag">Hardware Troubleshooting</span>
+          <span class="skill-tag">Network Diagnostics</span>
+          <span class="skill-tag">LMS Administration</span>
+          <span class="skill-tag">AV Systems</span>
+          <span class="skill-tag">Incident Resolution</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">// Data Center Knowledge</div>
+        <div class="skill-tags">
+          <span class="skill-tag">EXIN EPI Certified</span>
+          <span class="skill-tag">DC Infrastructure</span>
+          <span class="skill-tag">Power &amp; Cooling</span>
+          <span class="skill-tag">High Availability</span>
+          <span class="skill-tag">SOP Development</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">// AI &amp; Automation</div>
+        <div class="skill-tags">
+          <span class="skill-tag">ChatGPT</span>
+          <span class="skill-tag">Gemini</span>
+          <span class="skill-tag">Microsoft Copilot</span>
+          <span class="skill-tag">Notion AI</span>
+          <span class="skill-tag">Prompt Engineering</span>
+          <span class="skill-tag">Workflow Automation</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">// Data &amp; Analytics</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Power BI</span>
+          <span class="skill-tag">Advanced Excel</span>
+          <span class="skill-tag">Python for Excel</span>
+          <span class="skill-tag">Data Annotation</span>
+          <span class="skill-tag">AI Training QA</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">// Cybersecurity</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Penetration Testing</span>
+          <span class="skill-tag">Digital Forensics</span>
+          <span class="skill-tag">Ethical Hacking</span>
+          <span class="skill-tag">Vulnerability Assessment</span>
+          <span class="skill-tag">CTF</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">// Development</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Android Studio</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">HTML</span>
+          <span class="skill-tag">CSS</span>
+          <span class="skill-tag">JavaScript</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">// Digital Marketing &amp; Productivity</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Canva</span>
+          <span class="skill-tag">CapCut</span>
+          <span class="skill-tag">Microsoft 365</span>
+          <span class="skill-tag">Google Workspace</span>
+          <span class="skill-tag">Digital Storefront</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-tag">// Credentials</div>
+  <h2 class="section-title">CERTIFI<em>CATIONS</em></h2>
+  <div class="cert-grid fade-in">
+    <div class="cert-card">
+      <div class="cert-icon">🏆</div>
+      <div class="cert-info">
+        <h4>EXIN EPI Data Center Foundation Certificate</h4>
+        <div class="cert-issuer">EXIN · Data Center Infrastructure &amp; Operations</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🛡️</div>
+      <div class="cert-info">
+        <h4>TM Safety Passport (NTMSP)</h4>
+        <div class="cert-issuer">NIOSH</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🔒</div>
+      <div class="cert-info">
+        <h4>Authorized Entrant &amp; Standby Person (AESP)</h4>
+        <div class="cert-issuer">NIOSH</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">📊</div>
+      <div class="cert-info">
+        <h4>Power BI Certificate – Mastering Data Skills</h4>
+        <div class="cert-issuer">Microsoft Essentials</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">💼</div>
+      <div class="cert-info">
+        <h4>Master Microsoft 365 Certificate</h4>
+        <div class="cert-issuer">Pro Hacks · Microsoft Essentials</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🖥️</div>
+      <div class="cert-info">
+        <h4>Troubleshooting IT Remote Administration</h4>
+        <div class="cert-issuer">LinkedIn Learning · CompTIA</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🐍</div>
+      <div class="cert-info">
+        <h4>Python for Excel</h4>
+        <div class="cert-issuer">LinkedIn Learning</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🌐</div>
+      <div class="cert-info">
+        <h4>Web Development Basics – HTML, CSS, JavaScript</h4>
+        <div class="cert-issuer">Web Development Fundamentals</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🤖</div>
+      <div class="cert-info">
+        <h4>ChatGPT Certificate – Mastering Career Growth with AI</h4>
+        <div class="cert-issuer">JobStreet Career Hub</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">✨</div>
+      <div class="cert-info">
+        <h4>Generative AI for Educators</h4>
+        <div class="cert-issuer">Google Skillshop</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">💡</div>
+      <div class="cert-info">
+        <h4>Generative AI for SWOT Analysis</h4>
+        <div class="cert-issuer">LinkedIn Learning</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🚀</div>
+      <div class="cert-info">
+        <h4>K-Youth Development Programme 2024</h4>
+        <div class="cert-issuer">Khazanah Nasional</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-tag">// Key Projects</div>
+  <h2 class="section-title">NOTABLE<br/><em>PROJECTS</em></h2>
+  <div class="projects-grid fade-in">
+    <div class="project-card">
+      <div class="project-num">01</div>
+      <h3>International Conference on Educational Technologies 2024</h3>
+      <p>Directed all technical platform, AV, and multimedia operations for an international academic conference with 200+ attendees. Zero downtime achieved across all digital systems.</p>
+      <span class="project-tag">Digital Operations · AV · PM</span>
+    </div>
+    <div class="project-card">
+      <div class="project-num">02</div>
+      <h3>Esthetix Digital — AI-Powered Storefront</h3>
+      <p>Founded and operate a cloud-based digital products business using ChatGPT, Gemini, and Notion AI for end-to-end automation — from product creation to fulfilment and customer support.</p>
+      <span class="project-tag">AI Automation · Digital Marketing</span>
+    </div>
+    <div class="project-card">
+      <div class="project-num">03</div>
+      <h3>Ethical Hacking CTF Challenge</h3>
+      <p>Applied penetration testing and vulnerability identification techniques in a competitive Capture-the-Flag environment, demonstrating hands-on cybersecurity skills.</p>
+      <span class="project-tag">Cybersecurity · Pen Testing</span>
+    </div>
+    <div class="project-card">
+      <div class="project-num">04</div>
+      <h3>Digital Forensics Image Analysis</h3>
+      <p>Conducted structured digital evidence analysis and prepared formal investigation reports, applying forensic methodology to real-world scenarios.</p>
+      <span class="project-tag">Digital Forensics · Analysis</span>
+    </div>
+    <div class="project-card">
+      <div class="project-num">05</div>
+      <h3>Kids Learning App (Android)</h3>
+      <p>Built an interactive Android mobile application using Android Studio to support educational engagement, demonstrating mobile platform development competency.</p>
+      <span class="project-tag">Android · Development</span>
+    </div>
+    <div class="project-card">
+      <div class="project-num">06</div>
+      <h3>Summer Camp IT Coordination</h3>
+      <p>Supported digital onboarding tools and IT troubleshooting for international student participants, ensuring smooth technical operations across the programme.</p>
+      <span class="project-tag">IT Support · Coordination</span>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-tag">// Academic Background</div>
+  <h2 class="section-title">EDUCA<em>TION</em></h2>
+  <div class="edu-card fade-in">
+    <div>
+      <div class="edu-degree">Bachelor of Information Technology (Hons)</div>
+      <div class="edu-uni">Security Technology · Multimedia University (MMU), Malaysia</div>
+      <div class="edu-detail">Graduated: 2023 &nbsp;|&nbsp; Malacca, Malaysia</div>
+    </div>
+    <div class="edu-cgpa">
+      <div class="cgpa-num">3.38</div>
+      <div class="cgpa-label">CGPA</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div id="contact">
+  <div class="section-tag">// Let's Connect</div>
+  <h2 class="section-title" style="margin-bottom:12px;">GET IN<br/><em>TOUCH</em></h2>
+  <p style="font-size:16px;color:var(--muted);max-width:480px;margin:0 auto;">Open to full-time roles in Data Center Operations, IT Support, Business Analysis &amp; Digital Marketing. Let's build something great.</p>
+  <div class="contact-links">
+    <a href="mailto:neshanair09@gmail.com" class="contact-link">
+      <span class="contact-link-icon">✉️</span> neshanair09@gmail.com
+    </a>
+    <a href="tel:+601110092060" class="contact-link">
+      <span class="contact-link-icon">📞</span> +6011-10092060
+    </a>
+    <a href="https://linkedin.com/in/monesha-suresh-" target="_blank" class="contact-link">
+      <span class="contact-link-icon">💼</span> linkedin.com/in/monesha-suresh-
+    </a>
+    <a href="#" class="contact-link">
+      <span class="contact-link-icon">📍</span> Kluang, Johor, Malaysia
+    </a>
+  </div>
+  <p class="footer-copy">© 2026 Monesha Suresh · Built to impress · Ready to deliver</p>
+</div>
+
+<script>
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Stagger timeline items on scroll
+  const tlObs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        const items = document.querySelectorAll('.timeline-item');
+        items.forEach((item, idx) => {
+          item.style.opacity = '0';
+          item.style.transform = 'translateX(-20px)';
+          item.style.transition = `opacity 0.5s ${idx * 0.1}s ease, transform 0.5s ${idx * 0.1}s ease`;
+          setTimeout(() => {
+            item.style.opacity = '1';
+            item.style.transform = 'translateX(0)';
+          }, 50 + idx * 100);
+        });
+        tlObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.05 });
+
+  const tl = document.querySelector('.timeline');
+  if (tl) tlObs.observe(tl);
+</script>
+</body>
+</html>
